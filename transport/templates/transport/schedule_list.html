@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Schedules</title>
+    <link rel="stylesheet" href="{% static 'transport/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Campus Transport Information System</h1>
+
+    <h2>Available Bus Schedules</h2>
+
+    {% if schedules %}
+
+        {% for schedule in schedules %}
+
+            <hr>
+
+            <h3>{{ schedule.bus.bus_number }}</h3>
+
+            <p>
+                <strong>Route:</strong>
+                {{ schedule.bus.route.route_name }}
+            </p>
+
+            <p>
+                <strong>Travel Date:</strong>
+                {{ schedule.trip_date }}
+            </p>
+
+            <p>
+                <strong>Departure Time:</strong>
+                {{ schedule.departure_time }}
+            </p>
+
+            <p>
+                <strong>Arrival Time:</strong>
+                {{ schedule.arrival_time }}
+            </p>
+
+            <p>
+                <strong>Bus Capacity:</strong>
+                {{ schedule.bus.capacity }} seats
+            </p>
+
+            <p>
+                <strong>Note:</strong>
+                {{ schedule.note }}
+            </p>
+
+            <a href="{% url 'booking_create' schedule.id %}">
+                Book a Seat
+            </a>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No bus schedules are currently available.</p>
+
+    {% endif %}
+
+    <hr>
+
+    <a href="{% url 'route_list' %}">View Bus Routes</a>
+
+    <br><br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>

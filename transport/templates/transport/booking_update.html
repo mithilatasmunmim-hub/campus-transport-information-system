@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Update Booking</title>
+    <link rel="stylesheet" href="{% static 'transport/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Campus Transport Information System</h1>
+
+    <h2>Update Booking</h2>
+
+    <hr>
+
+    <h3>Selected Trip</h3>
+
+    <p>
+        <strong>Bus Number:</strong>
+        {{ booking.trip.bus.bus_number }}
+    </p>
+
+    <p>
+        <strong>Route:</strong>
+        {{ booking.trip.bus.route.route_name }}
+    </p>
+
+    <p>
+        <strong>Travel Date:</strong>
+        {{ booking.trip.trip_date }}
+    </p>
+
+    <p>
+        <strong>Booking Status:</strong>
+        {{ booking.status }}
+    </p>
+
+    <hr>
+
+    <h3>Change Requested Seats</h3>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Update Booking
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'my_bookings' %}">
+        Back to My Bookings
+    </a>
+
+</body>
+</html>

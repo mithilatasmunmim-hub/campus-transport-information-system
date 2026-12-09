@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Routes</title>
+    <link rel="stylesheet" href="{% static 'transport/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Campus Transport Information System</h1>
+
+    <h2>Available Bus Routes</h2>
+
+    {% if routes %}
+
+        {% for route in routes %}
+
+            <hr>
+
+            <h3>{{ route.route_name }}</h3>
+
+            <p>
+                <strong>Route Code:</strong>
+                {{ route.route_code }}
+            </p>
+
+            <p>
+                <strong>Starting Point:</strong>
+                {{ route.start_point }}
+            </p>
+
+            <p>
+                <strong>Destination:</strong>
+                {{ route.end_point }}
+            </p>
+
+            <a href="{% url 'route_detail' route.id %}">
+                View Route Details
+            </a>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No bus routes are currently available.</p>
+
+    {% endif %}
+
+    <hr>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>

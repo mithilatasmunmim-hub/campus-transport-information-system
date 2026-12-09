@@ -1,0 +1,114 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Transport Information System</title>
+
+    <link rel="stylesheet" href="{% static 'transport/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Campus Transport Information System</h1>
+
+    <p>
+        Welcome to the Campus Transport Information System.
+    </p>
+
+    <p>
+        Find campus bus routes, check schedules
+        and request your seat easily.
+    </p>
+
+    <hr>
+
+    <h2>Our Services</h2>
+
+    <ul>
+        <li>View Bus Routes</li>
+        <li>Check Bus Schedules</li>
+        <li>View Bus Information</li>
+        <li>Request Bus Seats</li>
+        <li>View Transport Announcements</li>
+    </ul>
+
+    <hr>
+
+    <h2>Bus Routes</h2>
+
+    <p>Explore all available campus bus routes.</p>
+
+    <a href="{% url 'route_list' %}">
+        View All Bus Routes
+    </a>
+
+    <hr>
+
+    <h2>Bus Schedules</h2>
+
+    <p>Check bus departure and arrival times.</p>
+
+    <a href="{% url 'schedule_list' %}">
+        View Bus Schedules
+    </a>
+
+    <hr>
+
+    <h2>Transport Announcements</h2>
+
+    <p>Stay updated with the latest transport notices.</p>
+
+    <a href="{% url 'announcement_list' %}">
+        View Announcements
+    </a>
+
+    <hr>
+
+    <h2>Student Account</h2>
+
+    {% if user.is_authenticated %}
+
+        <h3>Welcome, {{ user.username }}!</h3>
+
+        <a href="{% url 'my_bookings' %}">
+            My Bookings
+        </a>
+
+        <br><br>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button type="submit">
+                Logout
+            </button>
+        </form>
+
+    {% else %}
+
+        <p>Create an account or login to access transport services.</p>
+
+        <a href="{% url 'register' %}">
+            Student Registration
+        </a>
+
+        <br><br>
+
+        <a href="{% url 'login' %}">
+            Student Login
+        </a>
+
+    {% endif %}
+
+    <hr>
+
+    <footer>
+        <p>Campus Transport Information System</p>
+        <p>University Campus Transport Service</p>
+    </footer>
+
+</body>
+</html>

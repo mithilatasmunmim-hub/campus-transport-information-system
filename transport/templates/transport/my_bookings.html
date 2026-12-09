@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="{% static 'transport/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Campus Transport Information System</h1>
+
+    <h2>My Bus Bookings</h2>
+
+    <hr>
+
+    {% if bookings %}
+
+        {% for booking in bookings %}
+
+            <h3>Booking Information</h3>
+
+            <p>
+                <strong>Bus Number:</strong>
+                {{ booking.trip.bus.bus_number }}
+            </p>
+
+            <p>
+                <strong>Route:</strong>
+                {{ booking.trip.bus.route.route_name }}
+            </p>
+
+            <p>
+                <strong>Travel Date:</strong>
+                {{ booking.trip.trip_date }}
+            </p>
+
+            <p>
+                <strong>Departure Time:</strong>
+                {{ booking.trip.departure_time }}
+            </p>
+
+            <p>
+                <strong>Seats Requested:</strong>
+                {{ booking.seats_requested }}
+            </p>
+
+            <p>
+                <strong>Booking Status:</strong>
+                {{ booking.status }}
+            </p>
+
+            <p>
+                <strong>Booking Date:</strong>
+                {{ booking.booking_date }}
+            </p>
+
+            {% if booking.status == 'Pending' %}
+
+                <a href="{% url 'booking_update' booking.id %}">
+                    Update Booking
+                </a>
+
+                <br><br>
+
+                <a href="{% url 'booking_delete' booking.id %}">
+                    Delete Booking
+                </a>
+
+            {% endif %}
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You have not made any bus bookings yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'schedule_list' %}">
+        View Bus Schedules
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'home' %}">
+        Back to Home
+    </a>
+
+</body>
+</html>

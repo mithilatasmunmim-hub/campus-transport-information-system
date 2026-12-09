@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Route Details</title>
+    <link rel="stylesheet" href="{% static 'transport/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Campus Transport Information System</h1>
+
+    <h2>Route Details</h2>
+
+    <hr>
+
+    <h3>{{ route.route_name }}</h3>
+
+    <p>
+        <strong>Route Code:</strong>
+        {{ route.route_code }}
+    </p>
+
+    <p>
+        <strong>Starting Point:</strong>
+        {{ route.start_point }}
+    </p>
+
+    <p>
+        <strong>Destination:</strong>
+        {{ route.end_point }}
+    </p>
+
+    <p>
+        <strong>Description:</strong>
+        {{ route.description }}
+    </p>
+
+    <hr>
+
+    <h3>Bus Stops</h3>
+
+    {% for route_stop in route.route_stops.all %}
+
+        <p>
+            {{ route_stop.stop_order }}.
+            {{ route_stop.stop.stop_name }}
+            - {{ route_stop.stop.location }}
+        </p>
+
+    {% empty %}
+
+        <p>No stops have been added to this route yet.</p>
+
+    {% endfor %}
+
+    <hr>
+
+    <h3>Available Buses</h3>
+
+    {% for bus in route.buses.all %}
+
+        <p><strong>Bus Number:</strong> {{ bus.bus_number }}</p>
+
+        <p><strong>Seat Capacity:</strong> {{ bus.capacity }}</p>
+
+{% if bus.bus_photo %}
+    <p><strong>Bus Photo:</strong></p>
+
+    <img
+        src="{{ bus.bus_photo.url }}"
+        alt="{{ bus.bus_number }}"
+        width="300"
+    >
+{% endif %}
+
+    {% empty %}
+
+        <p>No buses are assigned to this route yet.</p>
+
+    {% endfor %}
+
+    <hr>
+
+    <a href="{% url 'route_list' %}">Back to Routes</a>
+
+    <br><br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>

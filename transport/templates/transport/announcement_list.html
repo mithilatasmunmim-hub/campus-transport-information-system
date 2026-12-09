@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Transport Announcements</title>
+    <link rel="stylesheet" href="{% static 'transport/style.css' %}">
+</head>
+
+<body>
+
+    <h1>Campus Transport Information System</h1>
+
+    <h2>Transport Announcements</h2>
+
+    <hr>
+
+    {% if announcements %}
+
+        {% for announcement in announcements %}
+
+            <h3>{{ announcement.title }}</h3>
+
+            <p>
+                <strong>Published Date:</strong>
+                {{ announcement.published_at }}
+            </p>
+
+            {% if announcement.route %}
+
+                <p>
+                    <strong>Related Route:</strong>
+                    {{ announcement.route.route_name }}
+                </p>
+
+            {% else %}
+
+                <p>
+                    <strong>Related Route:</strong>
+                    All Routes
+                </p>
+
+            {% endif %}
+
+            <p>
+                {{ announcement.message }}
+            </p>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No announcements are currently available.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'home' %}">
+        Back to Home
+    </a>
+
+</body>
+</html>
