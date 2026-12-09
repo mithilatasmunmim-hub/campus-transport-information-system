@@ -1,4 +1,3 @@
-
 # Campus Transport Information System
 
 ## Project Overview
@@ -41,84 +40,92 @@ The system also provides an Admin Panel to manage routes, buses, schedules, book
 
 ## Project Structure
 
+```text
 campus_transport/
 │
 ├── accounts/
-│   ├── migrations/
-│   ├── templates/
-│   ├── models.py
-│   ├── forms.py
-│   ├── views.py
-│   ├── urls.py
-│   └── admin.py
-│
 ├── transport/
-│   ├── migrations/
-│   ├── templates/
-│   ├── static/
-│   │   └── transport/
-│   │       └── style.css
-│   ├── models.py
-│   ├── forms.py
-│   ├── views.py
-│   ├── urls.py
-│   └── admin.py
-│
 ├── config/
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
+├── templates/
+├── static/
 ├── manage.py
-└── db.sqlite3
+├── main.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ## Installation and Setup
 
-### 1. Clone or Download the Project
+### 1. Clone the Repository
 
-Download the project source code to your computer.
+```bash
+git clone https://github.com/mithilatasmunmim-hub/campus-transport-information-system.git
+```
 
-### 2. Create a Virtual Environment
+### 2. Navigate to the Project Folder
 
+```bash
+cd campus-transport-information-system
+```
+
+### 3. Create a Virtual Environment
+
+```bash
 python -m venv .venv
+```
 
-### 3. Activate Virtual Environment (Windows)
+### 4. Activate the Virtual Environment (Windows)
 
+```bash
 .venv\Scripts\activate
+```
 
-### 4. Install Required Packages
+### 5. Install Required Packages
 
-python -m pip install django pillow
+```bash
+python -m pip install -r requirements.txt
+```
 
-### 5. Apply Database Migrations
+### 6. Create the Environment File
 
+Create a file named `.env` in the project root directory.
+
+Add the following line:
+
+```text
+DJANGO_SECRET_KEY=your-secret-key
+```
+
+Replace `your-secret-key` with a Django secret key.
+
+### 7. Apply Database Migrations
+
+```bash
 python manage.py migrate
+```
 
-### 6. Create Admin Account
+### 8. Create an Admin Account
 
+```bash
 python manage.py createsuperuser
+```
 
-### 7. Run the Development Server
+### 9. Run the Development Server
 
+```bash
 python manage.py runserver
+```
 
-### 8. Open the Application
+### 10. Open the Application
 
-Home Page:
-http://127.0.0.1:8000/
+Home Page: http://127.0.0.1:8000/
 
-Admin Panel:
-http://127.0.0.1:8000/admin/
-
-## Automated Testing
-
-Run the following command to execute all automated tests:
-
-python manage.py test
+Admin Panel: http://127.0.0.1:8000/admin/
 
 ## Database
 
-The project uses SQLite as its database.
+The project uses SQLite as its database. The database file is created locally when migrations are applied.
 
 ## Conclusion
 
