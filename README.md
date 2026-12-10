@@ -130,3 +130,9 @@ The project uses SQLite as its database. The database file is created locally wh
 ## Conclusion
 
 The Campus Transport Information System provides a simple platform for managing university transportation services. It helps students access transport information and request bus seats while allowing administrators to manage bookings and transport-related information.
+## Team Members
+
+| Name | Student ID | GitHub Username |
+|---|---|---|
+| Mithila Tasmun Mim | 24101207 | mithilatasmunmim-hub |
+| Sabrin Akter | 24101199 | sak2004-S |
