@@ -154,23 +154,20 @@ class Booking(models.Model):
 
 
 class Announcement(models.Model):
-                title = models.CharField(max_length=200)
-                message = models.TextField()
+    title = models.CharField(max_length=200)
+    message = models.TextField()
+    route = models.ForeignKey(
+        Route,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='announcements'
+    )
+    published_at = models.DateTimeField(auto_now_add=True)
+    is_active = models.BooleanField(default=True)
 
-                route = models.ForeignKey(
-                    Route,
-                    on_delete=models.SET_NULL,
-                    null=True,
-                    blank=True,
-                    related_name='announcements'
-                )
+    class Meta:
+        ordering = ['-published_at']
 
-                published_at = models.DateTimeField(auto_now_add=True)
-
-                is_active = models.BooleanField(default=True)
-
-                class Meta:
-                    ordering = ['-published_at']
-
-                def __str__(self):
-                    return self.title
+    def __str__(self):
+        return self.title
